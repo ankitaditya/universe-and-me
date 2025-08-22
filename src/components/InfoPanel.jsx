@@ -1,7 +1,8 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { SparklesIcon } from "@heroicons/react/24/outline";
 
-export default function InfoPanel({ node, onClose }) {
+export default function InfoPanel({ node, onClose, onAskAI }) {
   return (
     <AnimatePresence>
       {node && (
@@ -10,7 +11,7 @@ export default function InfoPanel({ node, onClose }) {
           animate={{ x: 0, opacity: 1 }}
           exit={{ x: 80, opacity: 0 }}
           transition={{ type: "spring", stiffness: 200, damping: 24 }}
-          className="fixed top-8 right-8 w-[340px] max-w-[90vw] z-30 bg-surface/90 rounded-xl shadow-cosmic p-6 border border-border backdrop-blur-md"
+          className="relative bg-surface/90 rounded-xl shadow-cosmic p-6 border border-border backdrop-blur-md mb-4"
           role="dialog"
           aria-modal="true"
         >
@@ -36,6 +37,14 @@ export default function InfoPanel({ node, onClose }) {
               </ul>
             </div>
           )}
+          <button
+            className="mt-4 flex items-center gap-2 bg-accent text-white px-4 py-2 rounded-lg shadow hover:bg-primary transition font-semibold"
+            onClick={onAskAI}
+            aria-label="Ask AI about this topic"
+          >
+            <SparklesIcon className="w-5 h-5" />
+            Ask AI about this
+          </button>
         </motion.div>
       )}
     </AnimatePresence>
